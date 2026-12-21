@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pigeon",
+  "main": "src/index.js",
+  "compatibility_date": "2026-03-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "Pigeon",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+    },
+  ],
+  "vars": {
+    "SITE_NAME": "Pigeon",
+    "DESCRIPTION": "咕咕咕，咕咕咕咕咕？",
+    "TEMPLATE": "pigeon",
+    "GRAVATAR": "false",
+    "ALLOW_REGISTER": "false",
+    "TURNSTILE_SITE_KEY": "",
+    "MAIL_FROM": "",
+  },
+}

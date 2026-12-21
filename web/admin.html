@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12 logo">
+      <a href="./">
+        <h2>Pigeon Admin</h2>
+      </a>
+      <p>请选择一个用户进行操作</p>
+      <br />
+    </div>
+    <div class="col-sm-9">
+      <div id="alert_success"></div>
+      <div id="alert_danger"></div>
+      <table
+        class="table userlist table-responsive"
+        id="userlist_table"
+      ></table>
+    </div>
+    <div class="col-sm-3">
+      <p>用户名</p>
+      <p><input type="text" id="username" class="form-control" readonly /></p>
+      <p>邮箱</p>
+      <p><input type="email" id="email" class="form-control" readonly /></p>
+      <p>权限</p>
+      <p>
+        <select id="permission" class="form-control">
+          <option value="user">普通用户</option>
+          <option value="admin">管理员</option>
+          <option value="root">超级管理员</option>
+        </select>
+      </p>
+      <p>账号状态</p>
+      <p>
+        <select id="status" class="form-control">
+          <option value="200">正常</option>
+
+          <option value="403">禁止登录</option>
+        </select>
+      </p>
+
+      <p><b>注册时间：</b><span id="registe_time">--</span></p>
+
+      <hr />
+
+      <button class="btn btn-success pull-right" id="saveUser" disabled>
+        保存修改
+      </button>
+      <hr />
+    </div>
+    <div class="col-sm-12">
+      <hr />
+      <p>
+        &copy; <span class="year"></span> <span class="site"></span> | Powered
+        by
+        <a href="https://github.com/kasuganosoras/Pigeon" target="_blank"
+          >Pigeon</a
+        >
+      </p>
+    </div>
+  </div>
+</div>

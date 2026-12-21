@@ -1,0 +1,46 @@
+* {
+  transition-duration: 0.5s;
+}
+
+.userlist,
+blockquote {
+  width: 100%;
+  font-size: 14px;
+}
+
+.userlist tr {
+  height: 28px;
+}
+
+.userlist tr td,
+.userlist tr th {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.userlist tr:nth-child(2n + 3),
+.userlist tr:hover {
+  background-color: #f1f1f1;
+}
+
+.userlist a {
+  cursor: pointer;
+}
+
+.t-id {
+  text-align: center;
+  width: 32px;
+}
+
+#alert_success,
+#alert_danger {
+  display: none;
+}
+
+.logo a {
+  text-decoration: none;
+  color: #333;
+}
+body {
+  padding-bottom: 64px;
+}
