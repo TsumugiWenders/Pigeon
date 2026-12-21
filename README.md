@@ -8,6 +8,8 @@
 
 本仓库由 **[kasuganosoras/Pigeon](https://github.com/kasuganosoras/Pigeon)** 重构而来，原作者 Akkariin Meiko。
 
+样式站点:https://pigeon.mikazuki.workers.dev/
+
 ## 第一次部署
 
 准备 Cloudflare 账号、Git、Node.js 22.19 以上（推荐 Node.js 24 LTS）和 npm。以下命令都在项目目录内执行。使用仓库锁定的 Wrangler 版本。
