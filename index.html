@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pigeon</title>
+    <script type="module" src="/web/app.js"></script>
+  </head>
+  <body hidden>
+    <!-- Pigeon 1.0.170 Update start -->
+    <div class="messagebg" id="messagebg" style="display: none">
+      <div class="messagebox">
+        <table>
+          <tbody>
+            <tr>
+              <td>
+                <h2>
+                  提示信息
+                  <small
+                    ><i id="close" class="fa fa-close close-msg"></i
+                  ></small>
+                </h2>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div id="msgcontent"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Update end -->
+    <div id="imgscan">
+      <div class="imgcontent">
+        <div class="imgrow">
+          <img id="imgsrc" alt="" />
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12 logo">
+          <h2>
+            <a href="/"><span class="site">Pigeon</span></a>
+          </h2>
+          <p id="description"></p>
+          <hr />
+        </div>
+        <div class="col-sm-9">
+          <div id="publisher" hidden>
+            <p>
+              <textarea
+                maxlength="20000"
+                class="form-control newpost"
+                placeholder="在想些什么？"
+                id="newpost"
+              ></textarea>
+            </p>
+            <table style="width: 100%">
+              <tr>
+                <td style="width: 40%">
+                  <select class="form-control" id="ispublic">
+                    <option value="0">所有人可见</option>
+                    <option value="1">登录后可见</option>
+                    <option value="2">仅自己可见</option>
+                  </select>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary pull-right"
+                    id="publish"
+                    style="margin-left: 8px"
+                  >
+                    <i class="fa fa-twitter"></i>&nbsp;&nbsp;立即发布
+                  </button>
+                  <button class="btn btn-default pull-right" id="insert">
+                    <i class="fa fa-picture-o"></i>&nbsp;&nbsp;插入图片
+                  </button>
+                </td>
+              </tr>
+            </table>
+            <hr />
+            <center>
+              <p>
+                <a href="/">公共时间线</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a
+                  id="mine"
+                  href="/"
+                  >我的时间线</a
+                >
+              </p>
+            </center>
+            <div id="alert_success"></div>
+            <div id="alert_danger"></div>
+          </div>
+          <div id="main"></div>
+        </div>
+        <div class="col-sm-3">
+          <p></p>
+          <div class="input-group">
+            <input
+              type="text"
+              id="search"
+              class="form-control"
+              placeholder="搜索"
+            />
+            <span class="input-group-btn">
+              <button class="btn btn-primary" id="find" style="height: 34px">
+                <i class="fa fa-search"></i>
+              </button>
+            </span>
+          </div>
+          <p></p>
+          <div id="member" hidden>
+            <center>
+              <img id="avatar" src="/avatar.svg" class="loginhead" />
+            </center>
+            <h3 id="username"></h3>
+            <p>欢迎回来！<a id="logout" href="/">[退出登录]</a></p>
+            <p>你的 Token（可用于 API 发布）</p>
+            <p></p>
+            <pre><a href="#" id="apiToken">[生成 Token]</a></pre>
+            <p></p>
+          </div>
+          <div id="visitor" hidden>
+            <p>欢迎来到本站，请登陆。</p>
+            <div class="row">
+              <div class="col-sm-6">
+                <p>
+                  <a href="/?s=login"
+                    ><button class="btn btn-primary right-btn">
+                      立即登录
+                    </button></a
+                  >
+                </p>
+              </div>
+              <div class="col-sm-6">
+                <p>
+                  <a id="signup" href="/?s=register"
+                    ><button class="btn btn-success right-btn">
+                      注册账号
+                    </button></a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+          <hr />
+          <p><b>输入一个时间来进行筛选</b></p>
+          <p></p>
+          <div class="input-group">
+            <input type="datetime-local" id="time" class="form-control" />
+            <span class="input-group-btn">
+              <button class="btn btn-primary" id="setTime">确定</button>
+            </span>
+          </div>
+          <p></p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <hr />
+          <p>
+            &copy; <span class="year"></span> <span class="site">Pigeon</span> |
+            Powered by
+            <a href="https://github.com/kasuganosoras/Pigeon" target="_blank"
+              >Pigeon</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
