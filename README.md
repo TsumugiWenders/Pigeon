@@ -1,4 +1,4 @@
-# Pigeon · Cloudflare Workers + D1
+# Pigeon-Rebirth
 
 咕咕咕，咕咕咕咕咕？
 
@@ -6,15 +6,7 @@
 
 ## 来源
 
-本仓库由 **[kasuganosoras/Pigeon](https://github.com/kasuganosoras/Pigeon)** 的 [TsumugiWenders/Pigeon PHP 分支历史](https://github.com/TsumugiWenders/Pigeon/tree/3dbf55e7c66098a9f952f790efb753702d7227c6) 重构而来。原作者 Akkariin Meiko，沿用 [MIT 许可证](LICENSE)。[上游归档版本](https://github.com/kasuganosoras/Pigeon/tree/3a5e0ca124e824d435ab6022d56789714a894972) 可供对照。本 Cloudflare 版本由此 fork 独立维护。
-
-首页、登录注册页、消息弹窗和管理页沿用原模板，保留 `pigeon` 和 `pigeon_dark` 的背景与样式。Bootstrap 3.3.7 仅引入 CSS，Font Awesome 4.7 和 Raleway 字体随站点构建。前端交互和后端接口已重写。
-
-| 资源 | 名称 |
-| --- | --- |
-| Cloudflare Worker | `pigeon` |
-| D1 数据库 | `Pigeon` |
-| Worker 内的 D1 绑定 | `DB` |
+本仓库由 **[kasuganosoras/Pigeon](https://github.com/kasuganosoras/Pigeon)** 重构而来，原作者 Akkariin Meiko。
 
 ## 第一次部署
 
@@ -66,13 +58,6 @@ npx wrangler secret delete SETUP_TOKEN
 
 默认关闭公开注册。站长账号可单独使用本站。如需自定义域名，在 Cloudflare 控制台选择 Workers & Pages → pigeon → Settings → Domains & Routes，添加 Custom Domain。
 
-## 日常使用
-
-- **发消息**　在“在想些什么？”里写 Markdown，选可见范围后点击“立即发布”。支持代码块高亮，每条最多 20,000 个字符。“插入图片”接受 HTTPS 图片链接，点击正文图片可放大。站点不代管图片。
-- **看时间线**　“公共时间线”显示当前账号有权限看到的消息，“我的时间线”只看自己的。首页在可见且靠近顶部时每 10 秒检查更新，点“加载更多”查看更早的消息。右侧可按作者或正文关键词搜索，也能选择本地时间筛选。
-- **编辑和分享**　鼠标移到发布时间旁的操作区即可编辑、删除或修改自己的可见范围。时间旁的图标打开 `/msg/编号`，也兼容 `/?s=msg&id=编号`。分享链接不会改变权限。
-- **可见范围**　所有人可见为 `0`，登录后可见为 `1`，仅自己可见为 `2`。站内管理员也无法通过应用查看他人的私密消息。拥有 D1 访问权的数据库管理员仍能读取数据库内容。
-- **管理**　侧栏“管理”或 `/admin.php` 进入用户列表。管理员可停用或启用普通用户，站长可任免管理员。权限和状态变更会撤销该用户的会话和发布 Token。用户自行修改密码后需要重新登录。
 
 ## 配置与可选服务
 
@@ -120,9 +105,3 @@ npm run dev
 - `npm test` 在隔离的 Miniflare D1 中执行接口测试。
 - `npm run check` 构建静态资源，执行 Wrangler 模拟部署，不发布。
 - 更新前先备份数据库，例如 `npx wrangler d1 export Pigeon --remote --output=backup.sql`。备份含用户数据，请移到私有目录。拉取更新时保留自己的配置，依次运行 `npm ci`、`npm run db:remote`、`npm run deploy`。
-
-## 从 PHP 版迁移时请注意
-
-本仓库面向新建 D1。SQL 迁移只管理 Cloudflare 版的数据表，**不会自动搬运 MySQL 中的账号、密码、消息或 Token**。旧站请先备份，保留原站和数据库，再单独安排数据转换与校验。旧版的安装器、在线更新器、SMTP、reCAPTCHA、图床脚本和 URL Token 接口已替换或移除。使用 Wrangler 更新程序，切勿把 PHP 配置文件上传至公开目录。
-
-相关文档见 [Cloudflare D1 入门](https://developers.cloudflare.com/d1/get-started/)、[D1 迁移](https://developers.cloudflare.com/d1/reference/migrations/)、[Workers 静态资源](https://developers.cloudflare.com/workers/static-assets/binding/) 和 [Workers Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)。
